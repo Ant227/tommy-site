@@ -87,15 +87,14 @@ body { line-height: 1.6; }
 .btn:active { transform: translateY(2px); box-shadow: none; }
 .note { color: var(--soft); font-size: .88rem; margin: 0; }
 /* viewer */
-dialog.lb { border: 0; padding: 0; margin: 0; background: transparent; position: fixed; inset: 0; max-width: none; max-height: none; width: 100%; height: 100%; height: 100dvh; overflow: hidden; }
+.lb { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1000; background: rgba(0,0,0,.93); display: flex; flex-direction: column; }
+.lb[hidden] { display: none; }
 html.lbopen, html.lbopen body { overflow: hidden; }
-dialog.lb::backdrop { background: rgba(0,0,0,.85); }
-.lbin { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr); }
-.lbbar { padding-top: max(10px, env(safe-area-inset-top)) !important; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; color: #fff; font-weight: 800; }
-.lbbar button { white-space: nowrap; flex: none; font: inherit; font-weight: 900; border: 0; border-radius: 12px; background: #fff; color: #222; padding: 8px 16px; min-height: 44px; cursor: pointer; }
-.lbimg { overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 10px calc(90px + env(safe-area-inset-bottom)); text-align: center; }
-.lbclose { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); font: inherit; font-weight: 900; font-size: 1rem; border: 0; border-radius: 99px; background: #fff; color: #222; padding: 12px 28px; min-height: 48px; box-shadow: 0 4px 16px rgba(0,0,0,.4); cursor: pointer; white-space: nowrap; }
-.lbin { position: relative; }
+.lbbar { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; color: #fff; font-weight: 800; }
+.lbbar span { min-width: 0; }
+.lbbar button { white-space: nowrap; flex: none; font: inherit; font-size: 1.2rem; font-weight: 900; border: 0; border-radius: 12px; background: #fff; color: #222; min-width: 48px; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+.lbimg { flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 10px 100px; text-align: center; }
+.lbclose { position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); bottom: 18px; font: inherit; font-weight: 900; font-size: 1.05rem; border: 0; border-radius: 99px; background: #fff; color: #222; padding: 12px 30px; min-height: 52px; box-shadow: 0 4px 18px rgba(0,0,0,.5); cursor: pointer; white-space: nowrap; touch-action: manipulation; }
 .lbimg img { max-width: min(100%, 1100px); height: auto; border-radius: 10px; background: #fff; }
 @media (max-width: 600px) {
   .wrap { padding-inline: 14px; }
@@ -391,7 +390,7 @@ dialog.lb::backdrop { background: rgba(0,0,0,.85); }
 </main>
 <footer class="foot"><div class="wrap"><b>Tommy Hilfiger</b><p>Ant က ညီအစ်ကိုအတွက် ထိန်းထားတဲ့စာရင်း · 16 Dec 2026</p></div></footer>
 
-<dialog class="lb" id="lb"><div class="lbin"><div class="lbbar"><span id="lbcap"></span><button type="button" id="lbx">✕</button></div><div class="lbimg"><img id="lbimg" alt=""></div><button type="button" class="lbclose" id="lbx2">✕ ပိတ်ရန်</button></div></dialog>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="lbbar"><span id="lbcap"></span><button type="button" id="lbx" aria-label="ပိတ်ရန်">✕</button></div><div class="lbimg" id="lbsc"><img id="lbimg" alt=""></div><button type="button" class="lbclose" id="lbx2">✕ ပိတ်ရန်</button></div>
 <script>
 {
   const root = document.documentElement, b = document.getElementById("mode");
@@ -404,16 +403,16 @@ dialog.lb::backdrop { background: rgba(0,0,0,.85); }
     const t = e.target.closest("[data-big]");
     if (!t) return;
     li.src = t.dataset.big; li.alt = t.dataset.cap; lc.textContent = t.dataset.cap;
-    lb.showModal(); lb.querySelector(".lbimg").scrollTop = 0; root.classList.add("lbopen");
+    lb.hidden = false; document.getElementById("lbsc").scrollTop = 0; root.classList.add("lbopen");
     try { history.pushState({lb: 1}, ""); } catch (e) {}
   });
-  const shut = () => { if (history.state && history.state.lb) history.back(); else lb.close(); };
-  lb.addEventListener("close", () => root.classList.remove("lbopen"));
-  window.addEventListener("popstate", () => { if (lb.open) lb.close(); });
-  lb.addEventListener("cancel", e => { e.preventDefault(); shut(); });
+  const hide = () => { lb.hidden = true; root.classList.remove("lbopen"); li.removeAttribute("src"); };
+  const shut = () => { if (lb.hidden) return; if (history.state && history.state.lb) history.back(); else hide(); };
+  window.addEventListener("popstate", () => { if (!lb.hidden) hide(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
   document.getElementById("lbx").addEventListener("click", shut);
   document.getElementById("lbx2").addEventListener("click", shut);
-  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lbimg")) shut(); });
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbsc") shut(); });
 }
 </script>
 </body></html>
