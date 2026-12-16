@@ -1,0 +1,6 @@
+build.py
+adidas.json
+.DS_Store
+__pycache__/
+*.pyc
+*-E
