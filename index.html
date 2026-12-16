@@ -21,7 +21,7 @@ body { line-height: 1.6; }
 .sumin h1 { margin: 0; font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.5rem); line-height: 1.25; color: var(--ink); }
 .sumin .sub { margin: 4px 0 0; color: var(--soft); font-weight: 700; }
 .sumin img { height: clamp(110px, 16vw, 170px); width: auto; }
-.big3 { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+.big3 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 460px); }
 .big3 div { background: var(--card); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 18px; padding: 14px 18px; display: grid; gap: 2px; }
 .big3 span { font-weight: 800; color: var(--soft); font-size: .92rem; }
 .big3 b { font-size: clamp(1.5rem, 1rem + 2.2vw, 2.3rem); font-weight: 900; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -97,7 +97,7 @@ dialog.lb::backdrop { background: rgba(0,0,0,.85); }
 @media (max-width: 700px) {
   .sumin { grid-template-columns: 1fr auto; }
   .sumin img { height: 90px; }
-  .big3 { grid-template-columns: 1fr 1fr; } .big3 .money { grid-column: 1 / -1; }
+  .big3 { grid-template-columns: 1fr; }
   .otable thead { display: none; }
   .otable tr { display: grid; grid-template-columns: 1fr auto; padding: 10px 14px; border-bottom: 2px solid var(--line); gap: 4px 10px; }
   .otable td { border: 0; padding: 0; }
@@ -123,10 +123,7 @@ dialog.lb::backdrop { background: rgba(0,0,0,.85); }
   <img src="img/prof-thumbsup.webp" alt="">
   <div class="big3">
     <div class="money"><span>Total paid</span><b>SGD 15,784.45</b><small>discount နုတ်ပြီး · ပို့ခ free</small></div>
-    <div><span>ရပြီး</span><b>196 pcs</b><small>မှာထား 227</small></div>
-    <div><span>ကုန်နေလို့ မရ</span><b class="neg">31 pcs</b><small>ငွေ မပေးရ</small></div>
   </div>
-  <nav class="steps" aria-label="Sections"><a href="#items">① ပစ္စည်းများ</a><a href="#missing">② မရတာ</a><a href="#orders">③ Orders နဲ့ ပြေစာ</a></nav>
 </div></div>
 
 <div class="wrap">
