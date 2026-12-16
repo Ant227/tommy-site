@@ -82,7 +82,7 @@ body { line-height: 1.6; }
 .otable th.r, .otable td.r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 800; }
 .otable .bt { text-align: right; }
 .otable tfoot td { font-weight: 900; font-size: 1.1rem; background: var(--red-tint); border-bottom: 0; }
-.btn { font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; border: 0; border-radius: 12px; padding: 8px 12px; margin: 3px 0 3px 6px; min-height: 40px; background: var(--btn); color: #fff; box-shadow: 0 3px 0 var(--red-edge); }
+.btn { text-transform: none; letter-spacing: 0; font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; border: 0; border-radius: 12px; padding: 8px 12px; margin: 3px 0 3px 6px; min-height: 40px; background: var(--btn); color: #fff; box-shadow: 0 3px 0 var(--red-edge); }
 .btn.alt { background: var(--card); color: var(--red-ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line-2); }
 .btn:active { transform: translateY(2px); box-shadow: none; }
 .note { color: var(--soft); font-size: .88rem; margin: 0; }
@@ -91,18 +91,47 @@ dialog.lb { border: 0; padding: 0; background: transparent; max-width: 100vw; ma
 dialog.lb::backdrop { background: rgba(0,0,0,.85); }
 .lbin { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr); }
 .lbbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; color: #fff; font-weight: 800; }
-.lbbar button { font: inherit; font-weight: 900; border: 0; border-radius: 12px; background: #fff; color: #222; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+.lbbar button { white-space: nowrap; flex: none; font: inherit; font-weight: 900; border: 0; border-radius: 12px; background: #fff; color: #222; padding: 8px 16px; min-height: 44px; cursor: pointer; }
 .lbimg { overflow: auto; padding: 0 10px 20px; text-align: center; }
 .lbimg img { max-width: min(100%, 1100px); height: auto; border-radius: 10px; background: #fff; }
+@media (max-width: 600px) {
+  .wrap { padding-inline: 14px; }
+  .sumin { grid-template-columns: minmax(0,1fr) auto; gap: 10px 12px; padding-block: 16px 18px; }
+  .sumin h1 { font-size: 1.45rem; }
+  .sumin .sub { font-size: .85rem; }
+  .sumin img { height: 76px; }
+  .big3 div { padding: 10px 16px; }
+  .sec { padding-top: 26px; gap: 10px; }
+  .key { font-size: .82rem; gap: 4px 12px; }
+  .grp h3 { font-size: 1.08rem; }
+  .grid { gap: 10px; }
+  .pc { grid-template-columns: 118px minmax(0,1fr); grid-template-rows: none; border-radius: 14px; }
+  .ph { height: 100%; }
+  .ph img { height: 100%; min-height: 160px; aspect-ratio: auto; object-position: 5% 30%; }
+  .badge { left: 6px; top: 6px; font-size: .7rem; padding: 2px 8px; }
+  .pb { padding: 10px 12px 10px; gap: 6px; }
+  .pb h4 { font-size: .93rem; }
+  .pb .col { font-size: .82rem; }
+  .szs { gap: 5px; }
+  .sz { min-width: 40px; padding: 2px 5px 3px; border-radius: 8px; }
+  .sz .sl { font-size: .68rem; } .sz b { font-size: 1rem; }
+  .sum { font-size: .86rem; } .ord { font-size: .72rem; }
+  .misscard li { padding: 9px 14px; font-size: .92rem; }
+  .lbbar { padding: 8px 10px; font-size: .9rem; }
+  .lbimg { padding: 0 4px 16px; }
+}
 @media (max-width: 700px) {
-  .sumin { grid-template-columns: 1fr auto; }
-  .sumin img { height: 90px; }
   .big3 { grid-template-columns: 1fr; }
   .otable thead { display: none; }
   .otable tr { display: grid; grid-template-columns: 1fr auto; padding: 10px 14px; border-bottom: 2px solid var(--line); gap: 4px 10px; }
   .otable td { border: 0; padding: 0; }
-  .otable td.bt { grid-column: 1 / -1; text-align: left; } .otable .btn { margin: 4px 6px 0 0; }
-  .otable td.pcs { display: none; }
+  .otable td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .otable td:nth-child(3) { grid-column: 2; grid-row: 1; font-size: 1.05rem; }
+  .otable td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; text-align: left; color: var(--soft); font-size: .85rem; }
+  .otable td.bt { grid-column: 1 / -1; grid-row: 3; text-align: left; } .otable .btn { margin: 4px 6px 0 0; flex: 1; }
+  .otable td.bt:not(:empty) { display: flex; }
+  .otable tfoot td:nth-child(2) { display: none; }
+  .misscard li { flex-direction: column; gap: 0; } .misscard li.mt { flex-direction: row; }
   .otable tfoot tr { background: var(--red-tint); }
 }
 </style>
